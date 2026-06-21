@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Roman's System Cheatsheet</title>
+<style>
+  :root{
+    --bg:#0f1115; --card:#181b22; --card2:#1f232c; --ink:#e8eaed; --dim:#9aa3af; --line:#2a2f3a;
+    --health:#34d399; --dog:#f59e0b; --money:#22d3ee; --legal:#a78bfa; --know:#60a5fa; --models:#f472b6; --sys:#94a3b8;
+    --accent:#34d399;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;-webkit-text-size-adjust:100%}
+  a{color:var(--accent)}
+  header{position:sticky;top:0;z-index:9;background:linear-gradient(180deg,#0f1115 70%,rgba(15,17,21,.85));backdrop-filter:blur(6px);padding:18px 16px 12px;border-bottom:1px solid var(--line)}
+  h1{margin:0 0 2px;font-size:20px;letter-spacing:-.3px}
+  .sub{color:var(--dim);font-size:12.5px;margin-bottom:12px}
+  #q{width:100%;padding:11px 14px;border-radius:11px;border:1px solid var(--line);background:#10131a;color:var(--ink);font-size:15px;outline:none}
+  #q:focus{border-color:var(--accent)}
+  .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+  .chip{font-size:12px;padding:5px 10px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--dim);cursor:pointer;user-select:none}
+  .chip.on{color:#0f1115;font-weight:600}
+  .wrap{max-width:1000px;margin:0 auto;padding:16px}
+  .domain{margin:22px 0 8px;font-size:13px;text-transform:uppercase;letter-spacing:1.2px;color:var(--dim);display:flex;align-items:center;gap:8px}
+  .domain .dot{width:9px;height:9px;border-radius:50%}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:12px}
+  .card{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:13px;padding:13px 14px}
+  .card h3{margin:0 0 3px;font-size:15.5px;display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+  .tag{font-size:10px;font-weight:700;padding:2px 7px;border-radius:6px;background:var(--card2);color:var(--dim);text-transform:uppercase;letter-spacing:.5px}
+  .tag.new{background:#0d2e22;color:var(--health)}
+  .tag.plugin{background:#1a1730;color:var(--legal)}
+  .tag.gate{background:#2e1d0d;color:var(--dog)}
+  .say{font-size:13px;color:var(--ink);background:#10131a;border:1px solid var(--line);border-radius:8px;padding:7px 9px;margin:8px 0;font-style:italic}
+  .say b{color:var(--accent);font-style:normal}
+  .does{font-size:13.5px;color:var(--ink);margin:6px 0}
+  .coord{font-size:12px;color:var(--dim);margin-top:7px;padding-top:7px;border-top:1px dashed var(--line)}
+  .coord b{color:var(--ink)}
+  .panel{background:var(--card);border:1px solid var(--line);border-radius:13px;padding:16px;margin:12px 0}
+  .panel h2{margin:0 0 10px;font-size:16px}
+  table{width:100%;border-collapse:collapse;font-size:13px}
+  th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{color:var(--dim);font-weight:600;font-size:11.5px;text-transform:uppercase;letter-spacing:.5px}
+  td b{color:var(--ink)}
+  .flow{display:flex;align-items:center;gap:7px;flex-wrap:wrap;font-size:13px;margin:9px 0;padding:9px 11px;background:#10131a;border:1px solid var(--line);border-radius:10px}
+  .flow .step{background:var(--card2);padding:3px 9px;border-radius:7px;white-space:nowrap}
+  .flow .arw{color:var(--accent);font-weight:700}
+  .flow .lbl{color:var(--dim);font-size:11px;width:100%;margin-bottom:2px}
+  .pill{display:inline-block;font-size:11px;padding:2px 8px;border-radius:6px;margin:2px 3px 2px 0}
+  .keep{background:#0d2e22;color:var(--health)} .off{background:#2e1d0d;color:var(--dog)} .noise{background:#241a1a;color:#f87171}
+  .note{background:#10131a;border:1px solid var(--line);border-left:3px solid var(--dog);border-radius:10px;padding:11px 13px;font-size:13px;color:var(--ink);margin:10px 0}
+  .empty{display:none;color:var(--dim);text-align:center;padding:30px;font-size:14px}
+  footer{color:var(--dim);font-size:12px;text-align:center;padding:24px 16px}
+  @media(max-width:560px){.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap" style="padding:0">
+    <h1>🧭 Roman's System Cheatsheet</h1>
+    <div class="sub">Every skill, plugin, MCP & task — what to say, what it does, how they connect. Current as of the 2026-06-19 system audit.</div>
+    <input id="q" placeholder="Search — try “labs”, “dose”, “Esther”, “pay”, “second opinion”…" autocomplete="off">
+    <div class="chips" id="chips"></div>
+  </div>
+</header>
+
+<div class="wrap">
+  <div id="cards"></div>
+  <div class="empty" id="empty">No match. Clear the search to see everything.</div>
+
+  <!-- ============ HOW THEY COORDINATE ============ -->
+  <div class="panel" id="flows">
+    <h2>🔗 How they work together — the key flows</h2>
+    <div class="flow"><span class="lbl">Every morning — your health check</span>
+      <span class="step">“morning briefing”</span><span class="arw">→</span><span class="step">health-sweep</span><span class="arw">→</span>
+      <span class="step">pulls Oura + adherence + Stelo glucose</span><span class="arw">→</span><span class="step">reconciles vs STATE_Roman</span><span class="arw">→</span>
+      <span class="step">proposes STATE patches</span><span class="arw">→</span><span class="step">os-sync applies them</span></div>
+    <div class="flow"><span class="lbl">You got bloodwork back</span>
+      <span class="step">“add my labs”</span><span class="arw">→</span><span class="step">labs-ingest</span><span class="arw">→</span>
+      <span class="step">consolidated spreadsheet + STATE LAST KNOWN LABS</span><span class="arw">→</span><span class="step">peptide-tracker reads them for dosing</span></div>
+    <div class="flow"><span class="lbl">You decided something on your phone (claude.ai)</span>
+      <span class="step">phone writes to “OS Inbox” Apple Note</span><span class="arw">→</span><span class="step">“sync my OS inbox”</span><span class="arw">→</span>
+      <span class="step">os-sync</span><span class="arw">→</span><span class="step">the right STATE doc (propose-then-confirm)</span></div>
+    <div class="flow"><span class="lbl">A high-stakes call (dose change, the dog, a legal move)</span>
+      <span class="step">ask-the-board (10 experts)</span><span class="arw">+</span><span class="step">cross-llm-debate (Claude vs Gemini vs GPT)</span><span class="arw">→</span>
+      <span class="step">converge before acting</span><span class="arw">·</span><span class="step">dog meds also hit dog-health’s medical gate</span></div>
+    <div class="flow"><span class="lbl">Weekend research → your knowledge base</span>
+      <span class="step">Gemini researches → Google Drive</span><span class="arw">→</span><span class="step">gemini-research-ingest (Mon) / gemini-bridge</span><span class="arw">→</span>
+      <span class="step">validates PMIDs, dedups</span><span class="arw">→</span><span class="step">second-brain wiki</span></div>
+    <div class="flow"><span class="lbl">You built something and want it on your phone</span>
+      <span class="step">“ship it”</span><span class="arw">→</span><span class="step">ship-it</span><span class="arw">→</span><span class="step">GitHub Pages / claude.ai / .skill on phone</span></div>
+    <div class="note"><b>Cross-tool:</b> every skill now works the same in <b>Claude Code</b> AND <b>Codex (GPT-5.5)</b> — same files, same safety gates (fixed in the audit). Use whichever you’re in.</div>
+  </div>
+
+  <!-- ============ WORKING WITH CODEX ============ -->
+  <div class="panel" style="border-left:3px solid var(--models)">
+    <h2>🤝 Working with Codex (GPT-5.5)</h2>
+    <div class="does">Claude plans, decomposes, and reviews; GPT-5.5 (via Codex) executes scoped work or gives independent second opinions — and after this week's audit, both sides read/write the <b>same files</b> and run the <b>same safety gates</b>.</div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(248px,1fr));gap:10px;margin:12px 0">
+      <div style="background:#10131a;border:1px solid var(--line);border-radius:10px;padding:10px 12px"><b style="color:var(--models)">Who does what</b><div style="font-size:13px;margin-top:4px">Claude scopes, plans, reviews, reconciles. GPT-5.5 executes scoped coding/tasks or gives structured critique. Claude <b>always verifies</b> Codex's work itself — never relays its self-report.</div></div>
+      <div style="background:#10131a;border:1px solid var(--line);border-radius:10px;padding:10px 12px"><b style="color:var(--models)">Shared workspace + STATE</b><div style="font-size:13px;margin-top:4px">Both work in <code>~/Desktop/ClaudeCode</code> and may write your STATE docs. Every write appends a timestamped CHANGE LOG line and flags conflicts — so they never silently clobber each other.</div></div>
+      <div style="background:#10131a;border:1px solid var(--line);border-radius:10px;padding:10px 12px"><b style="color:var(--models)">Same safety gates both sides</b><div style="font-size:13px;margin-top:4px">After the audit, GPT carries the <b>identical</b> gates: the fail-closed dose gate and the dog hard-stops + medical gate. Ask Claude or GPT — same protection.</div></div>
+      <div style="background:#10131a;border:1px solid var(--line);border-radius:10px;padding:10px 12px"><b style="color:var(--models)">Three cross-model skills</b><div style="font-size:13px;margin-top:4px"><b>codex</b> — delegate a scoped build/fix (“ask codex”, “have GPT do it”). <b>gemini</b> — one-shot opinion from BOTH Gemini + GPT (“what do the other models think”). <b>cross-llm-debate</b> — adversarial loop for high-stakes calls (“debate this”).</div></div>
+      <div style="background:#10131a;border:1px solid var(--line);border-radius:10px;padding:10px 12px"><b style="color:var(--models)">Privacy gate</b><div style="font-size:13px;margin-top:4px">You authorized sending real health / legal / finance / STATE content to GPT without asking each time. Every file Codex reads uploads to OpenAI — <b>but never secret or token values</b>.</div></div>
+    </div>
+    <div class="does"><b>Reach for Codex / GPT when…</b></div>
+    <ul style="margin:6px 0 2px;padding-left:18px;font-size:13px;color:var(--ink);line-height:1.7">
+      <li>You want code built or fixed fast <b>without spending API tokens</b> — your ChatGPT Pro plan covers Codex.</li>
+      <li>Claude and Gemini disagree on a high-stakes <b>health / legal / finance</b> call → run <b>cross-llm-debate</b> to converge.</li>
+      <li>A protocol or spec needs <b>independent vetting</b> for edge cases or compliance gaps.</li>
+      <li>You want a quick <b>second opinion</b> on anything → <b>gemini</b> polls both Gemini and GPT at once.</li>
+      <li>An MCP tool keeps <b>timing out</b> → Codex runs GPT directly via the CLI.</li>
+    </ul>
+    <div class="note">Rule of thumb: <b>Claude is the planner/reviewer, GPT is the doer/second-set-of-eyes</b> — and since the audit they share your files and gates, so it’s safe to use whichever you’re already in.</div>
+  </div>
+
+  <!-- ============ DATA CONNECTORS (MCPs) ============ -->
+  <div class="panel">
+    <h2>🔌 Data connectors (MCPs) — where the numbers come from</h2>
+    <table><thead><tr><th>Connector</th><th>Feeds</th><th>Used by</th></tr></thead><tbody>
+      <tr><td><b>Oura</b></td><td>Sleep, HRV, RHR, readiness, activity, SpO₂, temp</td><td>health-sweep, apple-health-correlation</td></tr>
+      <tr><td><b>protocol-sync</b></td><td>Your protocol, today’s schedule, adherence (Protocol-OS)</td><td>peptide-tracker, health-sweep</td></tr>
+      <tr><td><b>apple-health-mcp</b> <span class="tag new">new · deploy pending</span></td><td>Apple Health RHR/HRV + <b>Stelo glucose</b> (time-in-range, fasting)</td><td>health-sweep, apple-health-correlation</td></tr>
+      <tr><td><b>health-records</b></td><td>Clinical labs, vitals, meds, conditions</td><td>labs-ingest, sweeps</td></tr>
+      <tr><td><b>courtlistener</b></td><td>Case law / dockets</td><td>cite-check, ice-legal-review</td></tr>
+      <tr><td><b>biomcp · paper-search</b></td><td>PubMed, ClinicalTrials, ChEMBL, preprints</td><td>second-brain, peptide-protocol-analysis</td></tr>
+      <tr><td><b>zotero</b></td><td>Your reference library + retraction checks</td><td>research / second-brain</td></tr>
+      <tr><td><b>gemini-desktop</b></td><td>Local bridge to Google Gemini</td><td>gemini, cross-llm-debate, ask-the-board</td></tr>
+    </tbody></table>
+  </div>
+
+  <!-- ============ AUTOPILOT (SCHEDULED TASKS) ============ -->
+  <div class="panel">
+    <h2>⏰ Autopilot — runs without you</h2>
+    <table><thead><tr><th>When</th><th>Task</th><th>What it does</th></tr></thead><tbody>
+      <tr><td><b>Daily 7:06am</b></td><td>morning-finance-report</td><td>Sweeps Gmail for money activity → updates STATE_Finances → regenerates Finance-OS dashboard → delivers your money report</td></tr>
+      <tr><td><b>Mon 7am</b></td><td>weekly-health-sweep</td><td>Full Oura + Apple-Health correlation briefing vs your protocol</td></tr>
+      <tr><td><b>Mon 6am</b></td><td>gemini-research-ingest</td><td>Pulls Gemini’s weekend research from Drive → files into second-brain</td></tr>
+      <tr><td><b>Fri 8am</b></td><td>second-brain-dream-sequence</td><td>Research sweep + wiki maintenance/lint</td></tr>
+      <tr><td><b>Daily (12am + 5am)</b></td><td>second-brain-build-continue (×2)</td><td>Builds out verified compound pages in your knowledge base</td></tr>
+    </tbody></table>
+  </div>
+
+  <!-- ============ STATE DOCS ============ -->
+  <div class="panel">
+    <h2>📄 Source of truth — your STATE docs</h2>
+    <div class="does">Seven living docs hold the real answers. Skills <b>read</b> them; <b>os-sync</b> keeps them current from your phone. Both Claude and Codex may write — every write stamps a change-log line and checks for conflicts (so they can’t silently clobber each other).</div>
+    <div style="margin-top:8px">
+      <span class="pill keep">STATE_Roman</span><span class="pill keep">STATE_Mom</span><span class="pill keep">STATE_Esther</span>
+      <span class="pill keep">STATE_Cooper</span><span class="pill keep">STATE_Legal</span><span class="pill keep">STATE_Scott</span><span class="pill keep">STATE_Finances</span>
+    </div>
+  </div>
+
+  <!-- ============ PLUGINS REALITY ============ -->
+  <div class="panel">
+    <h2>🧩 Plugins — the honest reality</h2>
+    <div class="does"><b>Keep (you use these):</b><br>
+      <span class="pill keep">anthropic-skills</span> your health/legal skill bundle (apple-health-correlation, peptide-tracker, dog-health, ask-the-board, ice-legal-review, peptide-protocol-analysis, xlsx/pdf/pptx, schedule)
+      <span class="pill keep">firecrawl</span><span class="pill keep">exa</span> web scraping + semantic search
+      <span class="pill keep">bio-research</span> ClinicalTrials/ChEMBL/bioRxiv
+      <span class="pill keep">pdf-viewer</span><span class="pill keep">superpowers</span><span class="pill keep">hookify</span>
+    </div>
+    <div class="does" style="margin-top:8px"><b>Disabled in the audit</b> (zero use; your real legal surface is ice-legal-review + courtlistener):<br>
+      <span class="pill off">litigation-legal</span><span class="pill off">regulatory-legal</span> — restart Claude Code to bank the token savings.
+    </div>
+    <div class="does" style="margin-top:8px"><b>Noise</b> (auto-installed, never used — disable in <code>/plugin</code> for ~8-15k tokens/session back):<br>
+      <span class="pill noise">bigdata-com</span><span class="pill noise">daloopa</span><span class="pill noise">data</span><span class="pill noise">design</span>
+      <span class="pill noise">productivity</span><span class="pill noise">zapier</span><span class="pill noise">brightdata</span><span class="pill noise">sp-global</span><span class="pill noise">cowork-plugin-management</span>
+    </div>
+  </div>
+
+  <!-- ============ SAFETY ============ -->
+  <div class="panel" style="border-left:3px solid var(--dog)">
+    <h2>🛡️ Always-on safety rails</h2>
+    <div class="does">• <b>Dose gate</b> (peptide-tracker): refuses an unknown / first-time / &gt;5× / unit-changed / “2 droppers” dose before it’s ever written. Echoes the implied mg and blocks.</div>
+    <div class="does">• <b>Dog medical gate</b> (dog-health): steroid + allergen hard-stops, second-model review on any risky/costly call — but a real <b>emergency (“go to the ER now”) is never delayed</b>.</div>
+    <div class="does">• <b>One source of truth</b>: <code>~/.claude/skills</code> is the master skill copy; STATE docs hold the data; every write is logged + revertible.</div>
+  </div>
+</div>
+
+<footer>Built 2026-06-19 · supersedes the older CHEATSHEET.md / Skills-Cheatsheet.html / Cheat-Sheet.html · open on iPhone via <b>ship-it</b></footer>
+
+<script>
+const SKILLS = [
+  // HEALTH & PEPTIDES
+  {d:"health",n:"peptide-tracker",t:["gate"],say:'“add retatrutide to my protocol” · “what do I take today” · “how much in the syringe” · “sync Protocol-OS”',does:"Manages your peptide protocol + does the dosing/syringe math, then keeps Protocol-OS current. A fail-closed dose gate blocks unsafe or fat-fingered doses before any write.",co:"Reads STATE_Roman · sends pure pharmacology Qs to peptide-protocol-analysis · biometric attribution to apple-health-correlation"},
+  {d:"health",n:"peptide-protocol-analysis",t:["plugin"],say:'“is this dose too much” · “compare X vs Y” · “mechanism of X” · “analyze my stack”',does:"Rigorous pharmacology — mechanism, receptor selectivity, PK, interactions, AE profile. Analysis only, no protocol change.",co:"Hands actual stack changes to peptide-tracker"},
+  {d:"health",n:"apple-health-correlation",t:["plugin"],say:'“what’s causing my fragmentation” · “is X affecting my RHR” · “full sweep”',does:"Correlates Oura / Apple Health / CGM against your compounds, isolating compound-attributable signal from noise. Quick delta or full sweep.",co:"Is the analytical engine health-sweep delegates the FULL analysis to"},
+  {d:"health",n:"health-sweep",t:["new"],say:'“morning briefing” · “health sweep” · “full data sweep” · “how am I trending”',does:"On-demand pull of Oura + adherence + Stelo glucose, reconciled against STATE_Roman → a clinical delta briefing + proposed STATE patches.",co:"Delegates deep analysis to apple-health-correlation · proposed patches → os-sync applies them"},
+  {d:"health",n:"labs-ingest",t:["new"],say:'“add my labs” · “I got my bloodwork back” · “what’s out of range” · “track my lab trends”',does:"Files a blood panel into your consolidated spreadsheet — normalizes units, attaches ranges + fasting, dedups, keeps provenance — then updates STATE LAST KNOWN LABS.",co:"peptide-tracker reads the labs for dosing decisions · feeds Biomarker-OS"},
+  {d:"health",n:"ask-the-board",say:'“ask the board” · “what would Attia/Gillett say” · “poll the council”',does:"Convenes your 10-seat Health Optimization Council — each expert gives a distinct, file-grounded take + a consensus/conflict synthesis.",co:"For irreversible calls, pair with cross-llm-debate"},
+  {d:"health",n:"second-brain",say:'“what do I know about X” · “add this to my brain” · “save this session”',does:"Your personal cited knowledge wiki (peptides, hormones, longevity, derm, TRT) + inventory + protocol cross-walk.",co:"Fed by ingest-source + gemini-bridge · built nightly by the second-brain tasks"},
+  // DOGS
+  {d:"dog",n:"dog-health",t:["gate"],say:'“is X safe for Esther” · “dose for Cooper” · “the dog’s been vomiting” · “one-pager for Esther”',does:"Canine care manager for Esther + Cooper: hard-stop engine (NSAID ban, steroid/allergen, GDV), weight-scaled dosing, cost-aware. High-risk advice gets a second-model review; a real emergency is never delayed.",co:"Reads STATE_Esther / STATE_Cooper"},
+  // FINANCE
+  {d:"money",n:"finance-tracker",say:'“what should I pay” · “how’s my runway” · “can I afford X” · “did anything post” · “mark [bill] paid”',does:"Debt + cash-flow command center: tracks every obligation + account, projects your biweekly runway, advises pay order (Protect → Buffer → Avalanche). Ingests from Gmail, propose-then-confirm.",co:"Writes STATE_Finances + Finance-OS.html · automated by the morning-finance-report task"},
+  // LEGAL
+  {d:"legal",n:"ice-legal-review",t:["plugin"],say:'(your immigration-enforcement drafting & review)',does:"Your day-job legal surface for ICE / immigration-enforcement matters. (Abstracted matter-tracker lives in STATE_Legal — no PII.)",co:"Pairs with cite-check + the courtlistener MCP"},
+  {d:"legal",n:"cite-check",say:'“check my citations” · “verify the cites” · “pull the citations from this brief”',does:"Extracts every legal citation locally (privileged-safe), then optionally verifies public cites against CourtListener. Run before filing.",co:"Uses courtlistener · pairs with ice-legal-review"},
+  // KNOWLEDGE & MEMORY
+  {d:"know",n:"ingest-source",say:'“ingest this” · “remember this PDF/URL” · “index this”',does:"Files project/reference material (PDF, URL, text) into project memory with a scannable table of contents.",co:"Durable personal health knowledge → second-brain instead · Gemini reports → gemini-bridge"},
+  {d:"know",n:"gemini-bridge",say:'“ingest gemini research” · “check the gemini inbox” · “sync gemini research”',does:"Pulls Gemini’s weekend research reports from Google Drive, validates they carry real PMIDs/NCTs, dedups, and files them into second-brain. Token-light — it doesn’t redo the research.",co:"Drives the second-brain ingest · run weekly by gemini-research-ingest"},
+  {d:"know",n:"graphify",say:'“/graphify” · “map this corpus” · architecture/relationship Qs about a graphed project',does:"Builds or queries a persistent knowledge graph over your projects, skills, and memory — so you query the graph instead of re-reading files.",co:"Indexes everything · query before deep file reads"},
+  // CROSS-MODEL
+  {d:"models",n:"gemini",say:'“ask Gemini” · “get a second opinion” · “what do the other models think”',does:"One-shot independent cross-check from BOTH Gemini and GPT-5.5 in parallel. Auto-picks deep vs fast.",co:"For back-and-forth use cross-llm-debate instead"},
+  {d:"models",n:"codex",say:'“ask GPT” · “delegate this to codex” · “have GPT build/fix it”',does:"Delegates a scoped coding/execution task to GPT-5.5 (your ChatGPT Pro), or gets a GPT second opinion — Claude plans, GPT executes.",co:"Privacy note: files Codex reads upload to OpenAI"},
+  {d:"models",n:"cross-llm-debate",say:'“debate this” · “run the loop” · “cross-check until you converge”',does:"Adversarial Claude vs Gemini vs GPT-5.5 loop until they converge — for irreversible/high-stakes calls (dosing, the dog, legal).",co:"Pair with ask-the-board on health · drop to two-way with “just gemini”"},
+  // SYSTEM & SYNC
+  {d:"sys",n:"os-sync",say:'“sync my OS inbox” · “pull my phone decisions” · “reconcile my notes”',does:"The phone↔Mac bridge: pulls decisions you made in claude.ai (the “OS Inbox” Apple Note) and reconciles them into the right STATE doc — propose-then-confirm.",co:"Writes all 7 STATE docs · applies health-sweep’s proposed patches"},
+  {d:"sys",n:"improve-system",say:'“review my setup” · “audit my Claude” · “what skills need improvement”',does:"Meta-skill that analyzes your skills, memory, and past sessions and proposes improvements (5 modes: Audit, Skill Review, Experience, Historical, Foundation).",co:"This whole cheatsheet came out of an audit pass"},
+  {d:"sys",n:"ship-it",say:'“ship it” · “put this on my phone” · “publish this” · “give me a link”',does:"Publishes a local app or skill to where you use it — GitHub Pages, claude.ai, or a .skill on your iPhone. Secrets check + verify built in.",co:"Use it to put this cheatsheet on your phone"},
+  {d:"sys",n:"grill-me",say:'“grill me” · “pressure-test this” · “poke holes in this” · “interview me”',does:"Relentlessly interviews you about a plan or decision — one question at a time — until you both reach genuine shared understanding.",co:"Use before building/deciding something half-formed"},
+];
+const DOMAINS={health:["Health & Peptides","var(--health)"],dog:["Dogs","var(--dog)"],money:["Finance","var(--money)"],legal:["Legal","var(--legal)"],know:["Knowledge & Memory","var(--know)"],models:["Second Opinions / Models","var(--models)"],sys:["System & Sync","var(--sys)"]};
+let filter=null;
+const cardsEl=document.getElementById('cards'), chipsEl=document.getElementById('chips'), qEl=document.getElementById('q'), emptyEl=document.getElementById('empty');
+chipsEl.innerHTML='<span class="chip" data-f="">All</span>'+Object.entries(DOMAINS).map(([k,v])=>`<span class="chip" data-f="${k}" style="border-color:${v[1]}">${v[0]}</span>`).join('');
+function tagHtml(t){return (t||[]).map(x=>`<span class="tag ${x}">${x==='new'?'NEW':x==='plugin'?'plugin':x==='gate'?'🛡 gate':x}</span>`).join('')}
+function render(){
+  const q=qEl.value.trim().toLowerCase();
+  let any=false; let html='';
+  for(const [dk,dv] of Object.entries(DOMAINS)){
+    if(filter && filter!==dk) continue;
+    const items=SKILLS.filter(s=>s.d===dk).filter(s=>!q || (s.n+s.say+s.does+s.co).toLowerCase().includes(q));
+    if(!items.length) continue; any=true;
+    html+=`<div class="domain"><span class="dot" style="background:${dv[1]}"></span>${dv[0]}</div><div class="grid">`;
+    for(const s of items){
+      html+=`<div class="card" style="border-left-color:${dv[1]}">
+        <h3>${s.n} ${tagHtml(s.t)}</h3>
+        <div class="say">Say: ${s.say.replace(/“([^”]+)”/g,'“<b>$1</b>”')}</div>
+        <div class="does">${s.does}</div>
+        <div class="coord">↔ <b>Coordinates:</b> ${s.co}</div>
+      </div>`;
+    }
+    html+=`</div>`;
+  }
+  cardsEl.innerHTML=html; emptyEl.style.display=any?'none':'block';
+}
+chipsEl.addEventListener('click',e=>{const c=e.target.closest('.chip'); if(!c)return;
+  filter=c.dataset.f||null;
+  [...chipsEl.children].forEach(x=>{x.classList.toggle('on',x===c); x.style.background=x===c?(DOMAINS[x.dataset.f]?.[1]||'var(--accent)'):'';});
+  render();});
+qEl.addEventListener('input',render);
+render();
+</script>
+</body>
+</html>
